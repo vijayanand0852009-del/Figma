@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ex 09 - Sports Day Event Registration | Figma Prototype</title>
+  <style>
+    :root {
+      --bg-canvas: #1e1e1e;
+      --bg-toolbar: #2c2c2c;
+      --border-ui: #3e3e3e;
+      --text-light: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent-figma: #0d99ff;
+      --screen-blue: #00b4f0;
+      --screen-green: #14f114;
+      --screen-red: #f80000;
+      --screen-magenta: #ee00ff;
+      --btn-red: #e01b1b;
+      --btn-red-hover: #b91c1c;
+      --field-bg: #e2e4e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Figma-style Toolbar */
+    .toolbar {
+      background-color: var(--bg-toolbar);
+      border-bottom: 1px solid var(--border-ui);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .figma-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f24e1e, #a259ff, #1abcfe);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .toolbar-tabs {
+      display: flex;
+      gap: 6px;
+      background: #1a1a1a;
+      padding: 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border-ui);
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-figma);
+      color: #fff;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: #383838;
+      color: #fff;
+      border: 1px solid #4b5563;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover {
+      background: #4b4b4b;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      padding: 24px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    /* Step Indicator in Prototype Mode */
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .step-chip {
+      background: #2b2b2b;
+      border: 1px solid #444;
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .step-chip.active {
+      background: var(--accent-figma);
+      border-color: var(--accent-figma);
+      color: #fff;
+    }
+
+    .step-arrow {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    /* Device Frame (Android Small) */
+    .device-bezel {
+      background: linear-gradient(145deg, #d1d5db, #9ca3af);
+      padding: 14px 10px 18px;
+      border-radius: 26px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      border: 2px solid #e5e7eb;
+    }
+
+    .device-speaker {
+      width: 54px;
+      height: 5px;
+      background: #374151;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+    }
+
+    .screen-card {
+      width: 310px;
+      min-height: 550px;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+
+    .canvas-wrapper {
+      display: none;
+      width: 100%;
+      max-width: 1400px;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .canvas-wrapper.active {
+      display: flex;
+    }
+
+    .prototype-wrapper {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .prototype-wrapper.active {
+      display: flex;
+    }
+
+    .frame-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .frame-label {
+      font-size: 12px;
+      color: #a1a1aa;
+      font-weight: 500;
+      padding-left: 2px;
+    }
+
+    /* Saveetha Header Banner (Shared across all 4 frames) */
+    .sec-banner {
+      background: #ffffff;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 2px solid #1e3a8a;
+      color: #0f172a;
+    }
+
+    .sec-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .sec-mini-seal {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .sec-title-group {
+      line-height: 1.05;
+    }
+
+    .sec-name {
+      font-size: 9px;
+      font-weight: 900;
+      color: #0f4c81;
+      letter-spacing: 0.2px;
+    }
+
+    .sec-sub {
+      font-size: 6.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .sec-autonomous {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 6.5px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      flex-shrink: 0;
+    }
+
+    .sec-tnea {
+      text-align: right;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .sec-tnea-label {
+      font-size: 6px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .sec-tnea-code {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    /* Screen 1: Blue Welcome Screen */
+    .screen-1 {
+      background-color: var(--screen-blue);
+    }
+
+    .screen-1-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 20px;
+      gap: 18px;
+    }
+
+    .crest-box {
+      width: 174px;
+      height: 174px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .sports-title {
+      color: #1e3a8a;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-align: center;
+    }
+
+    .action-stack {
+      width: 174px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .figma-red-btn {
+      width: 100%;
+      background: var(--btn-red);
+      color: #111827;
+      border: none;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .figma-red-btn:hover {
+      background: var(--btn-red-hover);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Screen 2: Green Events Screen */
+    .screen-2 {
+      background-color: var(--screen-green);
+    }
+
+    .screen-2-body {
+      flex: 1;
+      padding: 24px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .magenta-bar {
+      background: #f012be;
+      color: #111827;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 8px 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .events-list {
+      list-style: disc;
+      padding-left: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #ffffff;
+    }
+
+    .event-item-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-align: left;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .event-item-btn:hover,
+    .event-item-btn.selected {
+      background: rgba(0, 0, 0, 0.22);
+      transform: translateX(4px);
+    }
+
+    .screen-footer-nav {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+    }
+
+    .mini-nav-btn {
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Screen 3: Red Registration Form Screen */
+    .screen-3 {
+      background-color: var(--screen-red);
+    }
+
+    .screen-3-body {
+      flex: 1;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .blue-bar {
+      background: #0ea5e9;
+      color: #111827;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 8px 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .reg-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .field-row {
+      background: var(--field-bg);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+    }
+
+    .field-row label {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #111827;
+      white-space: nowrap;
+      min-width: 72px;
+    }
+
+    .field-row input,
+    .field-row select {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .submit-box-btn {
+      background: var(--field-bg);
+      color: #111827;
+      border: none;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      margin-top: 2px;
+      transition: background 0.15s;
+    }
+
+    .submit-box-btn:hover {
+      background: #ffffff;
+    }
+
+    .form-error {
+      background: rgba(0, 0, 0, 0.72);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    /* Screen 4: Magenta Thank You Screen */
+    .screen-4 {
+      background-color: var(--screen-magenta);
+    }
+
+    .screen-4-body {
+      flex: 1;
+      padding: 28px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .thank-title {
+      color: #1d2b8f;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .thank-msg {
+      color: #1d2b8f;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .summary-pill {
+      background: rgba(255, 255, 255, 0.88);
+      color: #111827;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      width: 100%;
+      line-height: 1.45;
+      text-align: left;
+    }
+
+    /* Modal (Login & Participants) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #262626;
+      border: 1px solid #404040;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 460px;
+      padding: 20px;
+      color: #f9fafb;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-x {
+      background: transparent;
+      border: none;
+      color: #9ca3af;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .modal-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .modal-input-group label {
+      font-size: 12px;
+      color: #d1d5db;
+      font-weight: 600;
+    }
+
+    .modal-input-group input {
+      background: #171717;
+      border: 1px solid #404040;
+      border-radius: 6px;
+      padding: 9px 10px;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .modal-primary-btn {
+      width: 100%;
+      background: var(--accent-figma);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .participants-list {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .participant-card {
+      background: #1a1a1a;
+      border: 1px solid #383838;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .participant-badge {
+      display: inline-block;
+      background: #0d99ff;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Figma Bar -->
+  <header class="toolbar">
+    <div class="brand">
+      <div class="figma-dot">F</div>
+      <span>Ex 09 &bull; Sports Day Event Registration (Figma Prototype)</span>
+    </div>
+
+    <div class="toolbar-tabs" role="tablist" aria-label="View mode">
+      <button type="button" id="tabPrototype" class="tab-btn active" onclick="setViewMode('prototype')">Interactive Prototype</button>
+      <button type="button" id="tabCanvas" class="tab-btn" onclick="setViewMode('canvas')">All 4 Screens (Figma Board)</button>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" class="pill-btn" onclick="openParticipantsModal()">
+        Registrations (<span id="regCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Interactive Single-Frame Prototype View -->
+    <section id="prototypeWrapper" class="prototype-wrapper active" aria-label="Interactive Mobile Prototype">
+      <nav class="flow-steps" aria-label="Prototype screens">
+        <button type="button" class="step-chip active" data-step="1" onclick="goToScreen(1)">1. Welcome</button>
+        <span class="step-arrow">&rarr;</span>
+        <button type="button" class="step-chip" data-step="2" onclick="goToScreen(2)">2. Events</button>
+        <span class="step-arrow">&rarr;</span>
+        <button type="button" class="step-chip" data-step="3" onclick="goToScreen(3)">3. Registration</button>
+        <span class="step-arrow">&rarr;</span>
+        <button type="button" class="step-chip" data-step="4" onclick="goToScreen(4)">4. Thank You</button>
+      </nav>
+
+      <div class="device-bezel">
+        <div class="device-speaker"></div>
+        <div id="protoStage"></div>
+      </div>
+    </section>
+
+    <!-- All 4 Screens Side-by-Side Figma Board View -->
+    <section id="canvasWrapper" class="canvas-wrapper" aria-label="All Figma Screens">
+      <div class="frame-col">
+        <span class="frame-label">Android Small - 1</span>
+        <div id="canvasSlot1"></div>
+      </div>
+      <div class="frame-col">
+        <span class="frame-label">Android Small - 2</span>
+        <div id="canvasSlot2"></div>
+      </div>
+      <div class="frame-col">
+        <span class="frame-label">Android Small - 3</span>
+        <div id="canvasSlot3"></div>
+      </div>
+      <div class="frame-col">
+        <span class="frame-label">Android Small - 4</span>
+        <div id="canvasSlot4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="loginModalTitle">Student Portal Login</h3>
+        <button type="button" class="close-x" onclick="closeModal('loginModal')">&times;</button>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="modal-input-group">
+          <label for="loginRegNo">Register Number</label>
+          <input id="loginRegNo" type="text" placeholder="e.g. 212224040012" required>
+        </div>
+        <div class="modal-input-group">
+          <label for="loginName">Student Name</label>
+          <input id="loginName" type="text" placeholder="Enter your full name" required>
+        </div>
+        <button type="submit" class="modal-primary-btn">Login &amp; View Events</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Participants Modal -->
+  <div id="participantsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="participantsModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="participantsModalTitle">Registered Participants</h3>
+        <button type="button" class="close-x" onclick="closeModal('participantsModal')">&times;</button>
+      </div>
+      <div id="participantsList" class="participants-list"></div>
+    </div>
+  </div>
+
+  <!-- Reusable SVG Templates -->
+  <template id="secBannerTemplate">
+    <div class="sec-banner">
+      <div class="sec-banner-left">
+        <svg class="sec-mini-seal" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0f4c81"/>
+          <circle cx="32" cy="32" r="24" fill="#ffffff"/>
+          <circle cx="32" cy="32" r="19" fill="#0f4c81"/>
+          <path d="M22 38 Q32 32 42 38 L42 44 Q32 39 22 44 Z" fill="#facc15"/>
+          <rect x="30" y="17" width="4" height="19" fill="#ffffff" rx="1"/>
+          <circle cx="32" cy="17" r="3.5" fill="#facc15"/>
+        </svg>
+        <div class="sec-title-group">
+          <div class="sec-name">SAVEETHA ENGINEERING COLLEGE</div>
+          <div class="sec-sub">AFFILIATED TO ANNA UNIVERSITY</div>
+        </div>
+      </div>
+      <span class="sec-autonomous">AUTONOMOUS</span>
+      <div class="sec-tnea">
+        <div class="sec-tnea-label">TNEA CODE</div>
+        <div class="sec-tnea-code">1216</div>
+      </div>
+    </div>
+  </template>
+
+  <template id="secCrestTemplate">
+    <svg width="148" height="148" viewBox="0 0 200 200" role="img" aria-label="Saveetha Institute Crest">
+      <circle cx="100" cy="100" r="94" fill="#0d4f8b"/>
+      <circle cx="100" cy="100" r="68" fill="#ffffff"/>
+      <circle cx="100" cy="100" r="63" fill="none" stroke="#0d4f8b" stroke-width="2"/>
+      <path id="topArc" d="M 20,100 A 80,80 0 1,1 180,100" fill="none"/>
+      <text fill="#ffffff" font-size="8.2" font-weight="800" letter-spacing="0.5">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle">SAVEETHA INSTITUTE OF MEDICAL &amp; TECHNICAL</textPath>
+      </text>
+      <path id="botArc" d="M 15,106 A 85,85 0 0,0 185,106" fill="none"/>
+      <text fill="#ffffff" font-size="8.2" font-weight="800" letter-spacing="0.8">
+        <textPath href="#botArc" startOffset="50%" text-anchor="middle">SCIENCES &bull; CHENNAI</textPath>
+      </text>
+      <!-- Inner Emblem -->
+      <path d="M56 122 Q100 106 144 122 L140 138 Q100 124 60 138 Z" fill="#d97706"/>
+      <path d="M62 119 Q100 105 138 119 L135 133 Q100 121 65 133 Z" fill="#fef3c7"/>
+      <rect x="96.5" y="52" width="7" height="60" rx="3" fill="#0d4f8b"/>
+      <path d="M76 64 Q100 54 124 64 Q102 74 76 64 Z" fill="#0d4f8b"/>
+      <path d="M78 80 Q100 70 122 80 Q100 92 78 80 Z" fill="#38bdf8"/>
+      <circle cx="100" cy="48" r="7" fill="#0d4f8b"/>
+      <text x="100" y="151" text-anchor="middle" fill="#0d4f8b" font-size="7.5" font-weight="800">Knowledge Conquers All</text>
+    </svg>
+  </template>
+
+  <script>
+    const EVENTS = ["CRICKET", "VOLLEY BALL", "BASKET BALL", "FOOTBALL", "RELAY"];
+    const STORAGE_KEY = "sec_sports_day_registrations_v1";
+
+    const state = {
+      viewMode: "prototype",
+      activeScreen: 1,
+      selectedEvent: "CRICKET",
+      loggedInUser: null,
+      lastSubmission: null,
+      registrations: []
+    };
+
+    function getCookie(name) {
+      const cookies = document.cookie ? document.cookie.split(";") : [];
+      for (const raw of cookies) {
+        const cookie = raw.trim();
+        if (cookie.startsWith(name + "=")) {
+          return decodeURIComponent(cookie.substring(name.length + 1));
+        }
+      }
+      return "";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function bannerHtml() {
+      return document.getElementById("secBannerTemplate").innerHTML;
+    }
+
+    function crestHtml() {
+      return document.getElementById("secCrestTemplate").innerHTML;
+    }
+
+    function buildScreen1(prefix) {
+      return `
+        <div class="screen-card screen-1">
+          ${bannerHtml()}
+          <div class="screen-1-body">
+            <div class="crest-box">${crestHtml()}</div>
+            <div class="sports-title">SPORTS DAY !!!</div>
+            <div class="action-stack">
+              <button type="button" class="figma-red-btn" onclick="openLoginModal()">LOGIN</button>
+              <button type="button" class="figma-red-btn" onclick="goToScreen(2)">REGISTER</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildScreen2(prefix) {
+      const items = EVENTS.map((ev) => {
+        const selected = state.selectedEvent === ev ? "selected" : "";
+        return `
+          <li>
+            <button type="button" class="event-item-btn ${selected}" onclick="selectEvent('${ev}')">
+              ${ev}
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      return `
+        <div class="screen-card screen-2">
+          ${bannerHtml()}
+          <div class="screen-2-body">
+            <div class="magenta-bar">SPORTS DAY EVENTS</div>
+            <ul class="events-list">${items}</ul>
+            <div class="screen-footer-nav">
+              <button type="button" class="mini-nav-btn" onclick="goToScreen(1)">&larr; Home</button>
+              <button type="button" class="mini-nav-btn" onclick="goToScreen(3)">Register (${escapeHtml(state.selectedEvent)}) &rarr;</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildScreen3(prefix) {
+      const preName = state.loggedInUser ? escapeHtml(state.loggedInUser.name) : "";
+      const preReg = state.loggedInUser ? escapeHtml(state.loggedInUser.reg_no) : "";
+      const options = EVENTS.map(
+        (ev) => `<option value="${ev}" ${state.selectedEvent === ev ? "selected" : ""}>${ev}</option>`
+      ).join("");
+
+      return `
+        <div class="screen-card screen-3">
+          ${bannerHtml()}
+          <div class="screen-3-body">
+            <div class="blue-bar">EVENT REGISTRATION FORM</div>
+            <form class="reg-form" onsubmit="submitRegistration(event, '${prefix}')">
+              <div class="field-row">
+                <label for="${prefix}_name">NAME :</label>
+                <input id="${prefix}_name" name="name" type="text" value="${preName}" placeholder="Enter Name" required>
+              </div>
+              <div class="field-row">
+                <label for="${prefix}_regno">REG NO :</label>
+                <input id="${prefix}_regno" name="reg_no" type="text" value="${preReg}" placeholder="e.g. 212224040012" required>
+              </div>
+              <div class="field-row">
+                <label for="${prefix}_mobile">MOBILE NO :</label>
+                <input id="${prefix}_mobile" name="mobile_no" type="tel" pattern="[0-9]{10}" placeholder="10-digit mobile" required>
+              </div>
+              <div class="field-row">
+                <label for="${prefix}_age">AGE :</label>
+                <input id="${prefix}_age" name="age" type="number" min="15" max="60" placeholder="18" required>
+              </div>
+              <div class="field-row">
+                <label for="${prefix}_dept">DEPT :</label>
+                <input id="${prefix}_dept" name="dept" type="text" placeholder="e.g. CSE / ECE / IT" required>
+              </div>
+              <div class="field-row">
+                <label for="${prefix}_event">EVENT :</label>
+                <select id="${prefix}_event" name="event" onchange="state.selectedEvent = this.value">
+                  ${options}
+                </select>
+              </div>
+              <div id="${prefix}_error" class="form-error"></div>
+              <button type="submit" class="submit-box-btn">SUBMIT REGISTRATION</button>
+            </form>
+            <div class="screen-footer-nav">
+              <button type="button" class="mini-nav-btn" onclick="goToScreen(2)">&larr; Events</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildScreen4(prefix) {
+      const sub = state.lastSubmission;
+      const summary = sub
+        ? `
+          <div class="summary-pill">
+            <strong>Participant:</strong> ${escapeHtml(sub.name)} (${escapeHtml(sub.reg_no)})<br>
+            <strong>Department:</strong> ${escapeHtml(sub.dept)} &bull; <strong>Event:</strong> ${escapeHtml(sub.event)}
+          </div>
+        `
+        : "";
+
+      return `
+        <div class="screen-card screen-4">
+          ${bannerHtml()}
+          <div class="screen-4-body">
+            <div class="thank-title">THANK YOU !!!</div>
+            <p class="thank-msg">
+              We are all eagerly waiting for your participation in the sports events.
+            </p>
+            ${summary}
+            <div class="screen-footer-nav" style="width:100%; margin-top: 8px;">
+              <button type="button" class="mini-nav-btn" onclick="goToScreen(2)">Register Another</button>
+              <button type="button" class="mini-nav-btn" onclick="goToScreen(1)">Home</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPrototype() {
+      const stage = document.getElementById("protoStage");
+      if (state.activeScreen === 1) stage.innerHTML = buildScreen1("proto");
+      if (state.activeScreen === 2) stage.innerHTML = buildScreen2("proto");
+      if (state.activeScreen === 3) stage.innerHTML = buildScreen3("proto");
+      if (state.activeScreen === 4) stage.innerHTML = buildScreen4("proto");
+
+      document.querySelectorAll(".step-chip").forEach((chip) => {
+        chip.classList.toggle("active", Number(chip.dataset.step) === state.activeScreen);
+      });
+    }
+
+    function renderCanvas() {
+      document.getElementById("canvasSlot1").innerHTML = buildScreen1("c1");
+      document.getElementById("canvasSlot2").innerHTML = buildScreen2("c2");
+      document.getElementById("canvasSlot3").innerHTML = buildScreen3("c3");
+      document.getElementById("canvasSlot4").innerHTML = buildScreen4("c4");
+    }
+
+    function renderAll() {
+      renderPrototype();
+      renderCanvas();
+      document.getElementById("regCount").textContent = state.registrations.length;
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      document.getElementById("prototypeWrapper").classList.toggle("active", mode === "prototype");
+      document.getElementById("canvasWrapper").classList.toggle("active", mode === "canvas");
+      document.getElementById("tabPrototype").classList.toggle("active", mode === "prototype");
+      document.getElementById("tabCanvas").classList.toggle("active", mode === "canvas");
+      renderAll();
+    }
+
+    function goToScreen(num) {
+      state.activeScreen = num;
+      if (state.viewMode !== "prototype") {
+        setViewMode("prototype");
+      } else {
+        renderPrototype();
+      }
+    }
+
+    function selectEvent(eventName) {
+      state.selectedEvent = eventName;
+      goToScreen(3);
+    }
+
+    function openLoginModal() {
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    function openParticipantsModal() {
+      const container = document.getElementById("participantsList");
+      if (state.registrations.length === 0) {
+        container.innerHTML = `<p style="color:#9ca3af;font-size:13px;">No registrations submitted yet. Click Register to add one!</p>`;
+      } else {
+        container.innerHTML = state.registrations
+          .map(
+            (r) => `
+              <div class="participant-card">
+                <strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.reg_no)})
+                <span class="participant-badge">${escapeHtml(r.event)}</span><br>
+                Dept: ${escapeHtml(r.dept)} &bull; Age: ${escapeHtml(r.age)} &bull; Mobile: ${escapeHtml(r.mobile_no)}
+              </div>
+            `
+          )
+          .join("");
+      }
+      document.getElementById("participantsModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const reg_no = document.getElementById("loginRegNo").value.trim();
+      const name = document.getElementById("loginName").value.trim();
+      if (!reg_no || !name) return;
+      state.loggedInUser = { reg_no, name };
+      closeModal("loginModal");
+      goToScreen(2);
+    }
+
+    function saveLocalRegistration(entry) {
+      state.registrations.unshift(entry);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.registrations.slice(0, 50)));
+      } catch (_) {}
+    }
+
+    async function submitRegistration(event, prefix) {
+      event.preventDefault();
+      const form = event.target;
+      const errBox = document.getElementById(`${prefix}_error`);
+      errBox.classList.remove("visible");
+
+      const payload = {
+        name: form.name.value.trim(),
+        reg_no: form.reg_no.value.trim(),
+        mobile_no: form.mobile_no.value.trim(),
+        age: Number(form.age.value),
+        dept: form.dept.value.trim(),
+        event: form.event.value
+      };
+
+      if (!payload.name || !payload.reg_no || !payload.dept || payload.age < 15 || payload.age > 60) {
+        errBox.textContent = "Please enter valid details (Age between 15 and 60).";
+        errBox.classList.add("visible");
+        return;
+      }
+
+      let saved = false;
+      if (!window.location.hostname.endsWith("github.io") && window.location.protocol !== "file:") {
+        try {
+          const res = await fetch("/api/register/", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-CSRFToken": getCookie("csrftoken")
+            },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok) {
+              saveLocalRegistration(data.registration);
+              saved = true;
+            }
+          }
+        } catch (_) {
+          // Fallback to client-side storage when static
+        }
+      }
+
+      if (!saved) {
+        saveLocalRegistration(payload);
+      }
+
+      state.lastSubmission = payload;
+      document.getElementById("regCount").textContent = state.registrations.length;
+      goToScreen(4);
+    }
+
+    async function loadInitialRegistrations() {
+      try {
+        const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (Array.isArray(cached)) state.registrations = cached;
+      } catch (_) {}
+
+      if (!window.location.hostname.endsWith("github.io") && window.location.protocol !== "file:") {
+        try {
+          const res = await fetch("/api/registrations/");
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok && Array.isArray(data.registrations) && data.registrations.length > 0) {
+              state.registrations = data.registrations;
+            }
+          }
+        } catch (_) {}
+      }
+      renderAll();
+    }
+
+    // Support ?view=canvas URL param for direct Figma board preview
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("view") === "canvas") {
+      setViewMode("canvas");
+    }
+    loadInitialRegistrations();
+  </script>
+</body>
+</html>
